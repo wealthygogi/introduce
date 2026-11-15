@@ -87,7 +87,6 @@ try {
   await page.waitForURL('**/compact');
   await page.locator('main a[href*="/concept/"]').first().waitFor();
   assert.equal(await page.locator('main a[href*="/concept/"]').count(), 10);
-  assert.equal(await page.locator('main a[href$="/v1/"]').isVisible(), true);
   await page.locator('main a[href*="/concept/"]').first().click();
   await page.locator('#card-export').waitFor();
   await png(page, '#card-export', 'compact-current-p', false);

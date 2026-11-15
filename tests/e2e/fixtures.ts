@@ -6,8 +6,6 @@ import { ACCT_TYPES } from '../../src/data/accountTypes';
 export type Lang = 'ko' | 'ja' | 'en';
 
 export const NEW_IDS = 'pqrstuvwxy'.split('');
-/** /introduce/v1/ 아카이브로 넘기는 v1 컨셉 id */
-export const V1_IDS = 'abcdefghijklmno'.split('');
 
 export const ALL_SERIES = SERIES.map((s) => s.id);
 export const ALL_ACCT = ACCT_TYPES.map((a) => a.id);

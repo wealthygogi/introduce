@@ -1,6 +1,5 @@
-import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { NEW_IDS, V1_IDS } from './fixtures';
+import { NEW_IDS } from './fixtures';
 test('landing routes into the sheet and coupling workspaces', async ({ page }) => {
   await page.goto('/introduce/');
   const sheets = page.locator('main a[href$="/sheets"]');
@@ -25,10 +24,6 @@ test('landing routes into the sheet and coupling workspaces', async ({ page }) =
   await compact.click();
   await expect(page).toHaveURL(/\/compact$/);
   await expect(page.locator('main a[href*="/concept/"]')).toHaveCount(10);
-  const legacy = page.locator('main a[href$="/v1/"]');
-  await expect(legacy).toBeVisible();
-  await expect(legacy).toHaveAttribute('href', /\/introduce\/v1\/$/);
-
   await page.goto('/introduce/sheets');
   await wide.click();
   await expect(page).toHaveURL(/\/wide$/);
@@ -47,23 +42,19 @@ test('unregistered concept IDs return to the mode landing', async ({ page }) => 
   await expect(page).toHaveURL(/\/introduce\/$/);
 });
 
-for (const id of [V1_IDS[0], V1_IDS[V1_IDS.length - 1]]) {
-  test(`legacy /concept/${id} keeps share query while redirecting to v1`, async ({ page }) => {
-    const hop = page.waitForRequest(request => new URL(request.url()).pathname === `/introduce/v1/concept/${id}`);
-    await page.goto(`/introduce/concept/${id}?c=abc`, { waitUntil: 'commit' });
-    expect(new URL((await hop).url()).search).toBe('?c=abc');
+for (const path of ['concept/a', 'concept/o', 'v1/concept/k']) {
+  test(`retired v1 path /${path} returns home without importing its shared draft`, async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('introduce:form:v2', JSON.stringify({
+        nickname: '현재 저장된 초안',
+        profileImage: 'data:image/png;base64,existing-photo',
+      }));
+    });
+    const retiredShare = Buffer.from(JSON.stringify({ n: '예전 공유 초안' })).toString('base64url');
+    await page.goto(`/introduce/${path}?c=${retiredShare}`);
+    await expect(page).toHaveURL(/\/introduce\/$/);
+    const savedDraft = await page.evaluate(() => JSON.parse(localStorage.getItem('introduce:form:v2') ?? '{}'));
+    expect(savedDraft.nickname).toBe('현재 저장된 초안');
+    expect(savedDraft.profileImage).toBe('data:image/png;base64,existing-photo');
   });
 }
-
-test('v1 deep links are restored through the Pages 404 route', async ({ page }) => {
-  const hop = page.waitForRequest(request => new URL(request.url()).pathname === '/introduce/v1/' && request.isNavigationRequest());
-  await page.goto('/introduce/v1/concept/k?c=abc');
-  expect(new URL((await hop).url()).searchParams.get('p')).toBe('/concept/k?c=abc');
-});
-
-test('built v1 archive restores a deep-linked card', async ({ page }) => {
-  test.skip(!process.env.CI || !existsSync('dist/v1/index.html'), 'v1 archive is served in CI preview');
-  await page.goto('/introduce/concept/k');
-  await expect(page).toHaveURL(/\/introduce\/v1\/concept\/k$/);
-  await expect(page.locator('#preview-card.card-frame')).toBeVisible();
-});

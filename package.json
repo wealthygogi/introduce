@@ -11,7 +11,7 @@
     "qa:modes": "node tests/visual/modes.mjs",
     "test:e2e": "playwright test",
     "test:e2e:fast": "playwright test tests/e2e/random-picker.spec.ts --project=chromium",
-    "build:site": "npm run build && sh scripts/build-v1.sh",
+    "build:site": "npm run build",
     "test:share": "node --test tests/share-regression.mjs",
     "test:profile": "node tests/profile-selection-regression.mjs",
     "test:coupling": "node --test tests/coupling-regression.mjs",

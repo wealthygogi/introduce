@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Landing from './pages/Landing';
 import PageLoading from './components/PageLoading';
-import ConceptRoute from './pages/ConceptRoute';
+const ConceptPage = lazy(() => import('./pages/ConceptPage'));
 const IntroductionGallery = lazy(() => import('./pages/IntroductionGallery'));
 const CompactGallery = lazy(() => import('./pages/CompactGallery'));
 const CharacterRelated = lazy(() => import('./pages/CharacterRelated'));
@@ -35,7 +35,7 @@ export default function App() {
           <Route path="/characters/tastes" element={<Suspense fallback={<PageLoading />}><TasteBoardEditor /></Suspense>} />
           <Route path="/characters/random" element={<Suspense fallback={<PageLoading />}><RandomPickerPage /></Suspense>} />
           {import.meta.env.DEV && <Route path="/characters/random/prototype" element={<Suspense fallback={<PageLoading />}><RandomEffectsPrototype /></Suspense>} />}
-          <Route path="/concept/:id" element={<ConceptRoute />} />
+          <Route path="/concept/:id" element={<ConceptPage />} />
           <Route path="/coupling" element={<CouplingLayout />}>
             <Route index element={<CouplingHub />} />
             <Route path="whiteboard" element={<Suspense fallback={<PageLoading />}><WhiteboardEditor /></Suspense>} />

@@ -12,7 +12,6 @@
 - **포토카드 컨셉 10가지** (세로 2:3, 화면 360×540 · PNG 1080×1620)
   - P. 크리스마스 — 비봉클럽의 밤 · Q. 새해 첫 일출 · R. 봉인된 별 — 비봉클럽 사건 기록 · S. 홍마관 초대장 · T. 겐소쿄 SNS 프로필
   - U. 메이드 폴라로이드 · V. PC-98 세이브 슬롯 · W. 영원정 전단 · X. 비봉클럽 조사파일 · Y. 스티커 다이어리
-- **v1 아카이브**: 가로형 컨셉 A~O(v1)는 git 태그 `v1-final`(브랜치 `v1`)로 동결하고 https://wealthygogi.github.io/introduce/v1/ 에 그대로 배포. 예전 링크 `/concept/a`~`/concept/o`(공유 쿼리 `?c=` 포함)는 v1 사본으로 넘어갑니다
 - **모바일 입력/미리보기 탭**: 880px 이하에서는 화면 위에 붙는 건 탭 바뿐이고, 미리보기 탭에서 저장 버튼과 카드 전체가 한 화면에 들어옵니다
 - **입력 글자 수 상한**: 닉네임 10 · 불호 40 · 커플링 40 · 자유 120 (`src/data/limits.ts` 한 곳에서 폼·저장·공유 링크·테스트가 공유)
 - **6가지 테마**: 라이트 / 다크 / 봄 / 여름 / 가을 / 겨울 (프리뷰 카드까지 시즌 컬러로 재칠)
@@ -59,7 +58,7 @@
 npm install
 npm run dev       # 개발 서버
 npm run build     # 프로덕션 빌드 (dist/)
-npm run build:site  # 배포본 전체: build + v1 아카이브(dist/v1, scripts/build-v1.sh)
+npm run build:site  # 사이트 배포용 빌드
 npm run preview   # 빌드 결과 미리보기
 npm run test:e2e    # E2E: Compact, Wide, responsiveness, persistence and PNG dimensions (Playwright)
 npm run qa:visual   # Compact card renders and PNG comparisons
@@ -124,8 +123,7 @@ node tests/visual/capture.mjs --scenario=empty  # 폼 비운 기본값 렌더
 
 `main` 브랜치에 push하면 GitHub Actions(`.github/workflows/deploy.yml`)가 `build:site` → E2E → GitHub Pages 배포 순으로 실행하고, 테스트한 `dist`를 그대로 올립니다. 테스트가 실패하면 배포되지 않고, 리포트는 `playwright-report` 아티팩트로 올라갑니다.
 
-- SPA fallback은 `dist/index.html → dist/404.html` 복사로 처리합니다. Pages의 404는 사이트 전체에 하나라서, `index.html` 머리의 스크립트가 `/introduce/v1/…` 딥링크를 `/introduce/v1/?p=<경로>`로 넘기고 v1이 부팅 전에 주소를 복원합니다.
-- v1을 고쳐야 하면 `v1` 브랜치에서 커밋한 뒤 `v1-final` 태그를 그 커밋으로 옮기고(`git tag -fa v1-final` → `git push -f origin v1-final`) main을 다시 배포합니다.
+- SPA fallback은 `dist/index.html → dist/404.html` 복사로 처리합니다.
 
 ## 디렉터리 구조
 
@@ -138,8 +136,7 @@ src/
   hooks/       # useDerived (폼 → 표시값 파생), useCardScale
   pages/       # Landing, ConceptPage
   styles/      # themes.css, global.css
-scripts/
-  build-v1.sh  # 태그 v1-final 을 .v1/ worktree 에서 빌드해 dist/v1 로 복사
+scripts/     # 데이터 생성·변환 스크립트
 public/
   Touhou 16x16 Mini Pack Full/  # 캐릭터 스프라이트 (Majstek)
   coupling/faces/  # 커플링 편집기용 소형 캐릭터 초상

@@ -1,7 +1,7 @@
 import { useTheme, type Theme } from '../contexts/ThemeContext';
 import { useLang } from '../contexts/LangContext';
 
-const THEME_ORDER: Theme[] = ['light', 'dark', 'spring', 'summer', 'autumn', 'winter'];
+const THEME_ORDER: Theme[] = ['light', 'dark', 'spring', 'summer', 'autumn', 'winter', 'christmas', 'newyear'];
 
 const SWATCH: Record<Theme, string> = {
   light: '#ffffff',
@@ -10,6 +10,8 @@ const SWATCH: Record<Theme, string> = {
   summer: '#7dcb92',
   autumn: '#d49a6a',
   winter: '#8cc1de',
+  christmas: '#d64545',
+  newyear: '#c93a2e',
 };
 
 export default function ThemeSwitcher() {
@@ -30,6 +32,10 @@ export default function ThemeSwitcher() {
         return t.themeAutumn;
       case 'winter':
         return t.themeWinter;
+      case 'christmas':
+        return t.themeChristmas;
+      case 'newyear':
+        return t.themeNewyear;
     }
   };
 

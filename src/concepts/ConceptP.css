@@ -1,307 +1,56 @@
-/* Concept P — 스펠카드 포토카드: 탄막 스펠카드 선언 화면의 중앙 대칭 구도 */
-.pc-p {
-  --pc-bg: #140a16;
-  --pc-fg: #f7e9ee;
-  --pc-accent: #d8213f;
-  --pc-muted: #9a8a99;
-  --cp-gold: #e3c46a;
-  --cp-gold-dim: rgba(227, 196, 106, 0.38);
+/* ──────────────── Concept P: Christmas — Hifuu Club Night ────────────────
+   Deep tinted-night gradient (#0B1B2B → #123B3A → #2E6E5E) with one
+   warm #C9A96A light rising low. Fake glass: tinted rgba fills + 1px
+   top-lit borders — NO backdrop-filter. One glow only: the hero
+   tile halo. Static CSS/SVG only — no canvas, no rAF — so
+   foreignObject capture is safe. */
+.card-frame.cp-frame {
   background:
-    radial-gradient(circle at 50% 30%, rgba(216, 33, 63, 0.26), transparent 46%),
-    radial-gradient(ellipse at 50% 100%, rgba(227, 196, 106, 0.08), transparent 60%),
-    var(--pc-bg);
-  font-family: 'Noto Serif KR', 'Noto Serif JP', serif;
-  padding: 14px 18px 12px;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 6px;
-  text-align: center;
+    radial-gradient(120% 60% at 50% 110%, rgba(201, 169, 106, 0.55), transparent 60%),
+    linear-gradient(180deg, #0B1B2B 0%, #123B3A 48%, #2E6E5E 100%);
+  border: 1px solid rgba(232, 195, 122, 0.45);
+  box-shadow: 0 0 0 4px rgba(232, 195, 122, 0.25), 0 0 0 5px #0B1B2B;
+  overflow: hidden;
 }
-.pc-frame.pc-p[data-lang='ja'] {
-  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
-}
-
-/* ── 상단: SPELL CARD ◆符◆ No.000 (좌우 대칭) ── */
-.cp-head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-  height: 30px;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--cp-gold);
-}
-.cp-head-l {
-  text-align: right;
-}
-.cp-head-r {
-  text-align: left;
-  letter-spacing: 2px;
-  color: var(--pc-muted);
-}
-.cp-sigil {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin: 4px;
-  border: 1px solid var(--cp-gold);
-  background: var(--pc-accent);
-  transform: rotate(45deg);
-}
-.cp-sigil > span {
-  transform: rotate(-45deg);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
-  color: #fff;
-}
-
-/* ── 본문: 세로 중앙 정렬 ── */
-.cp-main {
+.cp-card {
+  position: relative;
+  padding: 24px 28px 22px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  min-height: 0;
-}
-
-/* 마법진(원 + 겹친 두 정사각형 = 팔각성) 속 원형 아바타 */
-.cp-hero {
-  flex: 0 0 auto;
-  height: 150px;
-  display: grid;
-  place-items: center;
-}
-.cp-circle {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 150px;
-  height: 150px;
-  margin: -75px 0 0 -75px;
-  border: 1px solid var(--cp-gold-dim);
-  border-radius: 50%;
-}
-.cp-circle::before,
-.cp-circle::after {
-  content: '';
-  position: absolute;
-  inset: 22px;
-  border: 1px solid var(--cp-gold-dim);
-}
-.cp-circle::after {
-  transform: rotate(45deg);
-}
-.cp-avatar {
-  position: relative;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  border: 2px solid var(--cp-gold);
-  background: radial-gradient(circle, #3a1222, #1c0b17);
-  box-shadow:
-    0 0 0 3px var(--pc-bg),
-    0 0 0 4px var(--pc-accent);
-}
-
-/* 「스펠 이름」 */
-.cp-title {
-  flex: 0 0 auto;
-  display: grid;
-  gap: 2px;
-}
-.cp-spell {
-  display: flex;
-  justify-content: center;
   align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: #F4EFE6;
+  overflow: hidden;
 }
-.cp-br {
-  flex: 0 0 auto;
-  font-size: 22px;
-  line-height: 1;
-  color: var(--cp-gold);
-}
-.cp-nick {
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 1px;
-  color: #fff;
-}
-.cp-char {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: var(--pc-muted);
-}
-
-/* 칩: 시리즈 = 금 테두리, 계정 = 진홍 */
-.cp-chips {
-  flex: 0 0 auto;
-  display: grid;
-  gap: 4px;
-}
-.cp-chips .pc-chips {
-  justify-content: center;
-  height: auto;
-}
-.cp-chips .pc-series {
-  max-height: 36px;
-}
-.cp-chips .pc-acct {
-  max-height: 16px;
-}
-.pc-p .pc-series .pc-chip:not(.more) {
-  background: transparent;
-  color: var(--cp-gold);
-  border: 1px solid var(--cp-gold-dim);
-  line-height: 14px;
-}
-.pc-p .pc-acct .pc-chip:not(.more) {
-  background: var(--pc-accent);
-  color: #fff;
-}
-.pc-p .pc-chip.more {
-  color: var(--pc-muted);
-  border-color: var(--pc-muted);
-}
-
-/* 장식선 — 금빛 가는 선 가운데 ◆ */
-.cp-rule {
-  flex: 0 0 auto;
-  position: relative;
-  align-self: center;
-  width: 160px;
-  height: 1px;
-  margin: 3px 0;
-  background: linear-gradient(90deg, transparent, var(--cp-gold), transparent);
-}
-.cp-rule::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  background: var(--cp-gold);
-  transform: rotate(45deg);
-}
-
-/* 메타 3종: 한 줄 3칸(라벨 위 · 값 아래), 칸 사이 진홍 ◆ 구분점 */
-.cp-meta {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.cp-meta-i {
-  position: relative;
-  padding: 0 6px;
-}
-.cp-meta-i + .cp-meta-i::before {
-  content: '';
-  position: absolute;
-  left: -2px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  background: var(--pc-accent);
-  transform: rotate(45deg);
-}
-.cp-k {
-  font-size: 9px;
-  line-height: 13px;
-  letter-spacing: 1px;
-  color: var(--cp-gold);
-}
-.cp-v {
-  font-size: 11px;
-  line-height: 16px;
-}
-
-/* 불호 · 커플링: 작은 2열 */
-.cp-notes {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.cp-notes.cp-solo {
-  grid-template-columns: 1fr;
-  padding: 0 40px;
-}
-.cp-note-k {
-  font-size: 9px;
-  line-height: 13px;
-  letter-spacing: 1px;
-  color: var(--cp-gold);
-}
-.cp-note-v {
-  font-size: 11px;
-  line-height: 15px;
-}
-
-/* 자유글: 인용구 */
-.cp-free {
-  flex: 0 0 auto;
-  align-self: center;
-  max-width: 100%;
-  padding: 0 18px;
-}
-.cp-free::before,
-.cp-free::after {
-  position: absolute;
-  font-size: 26px;
-  line-height: 1;
-  color: var(--pc-accent);
-}
-.cp-free::before {
-  content: '“';
-  left: 0;
-  top: 0;
-}
-.cp-free::after {
-  content: '”';
-  right: 0;
-  bottom: -6px;
-}
-.cp-quote {
-  margin: 0;
-  white-space: pre-line;
-  font-size: 11.5px;
-  line-height: 17px;
-  color: rgba(247, 233, 238, 0.86);
-}
-
-/* 입력이 거의 없을 때: 마법진을 키워 화면을 채운다 */
-.cp-sparse {
-  gap: 12px;
-}
-.cp-sparse .cp-hero {
-  height: 200px;
-}
-.cp-sparse .cp-circle {
-  width: 196px;
-  height: 196px;
-  margin: -98px 0 0 -98px;
-}
-.cp-sparse .cp-circle::before,
-.cp-sparse .cp-circle::after {
-  inset: 29px;
-}
-.cp-sparse .cp-avatar {
-  width: 120px;
-  height: 120px;
-}
-.cp-sparse .cp-nick {
-  font-size: 28px;
-}
-
-.cp-foot {
-  font-size: 9px;
-  letter-spacing: 3px;
-  line-height: 14px;
-  color: var(--cp-gold-dim);
-}
+.cp-lights { display: block; width: 358px; max-width: 100%; height: auto; aspect-ratio: 640 / 36; pointer-events: none; }
+.cp-snow { position: absolute; top: 36px; left: 0; width: 100%; height: auto; aspect-ratio: 640 / 80; pointer-events: none; }
+.cp-kicker { position: relative; z-index: 2; color: #E8C37A; font-size: 12px; letter-spacing: 3px; font-weight: 700; }
+.cp-stage { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; gap: 18px; margin: 8px 0 2px; min-height: 160px; }
+.cp-pine { position: absolute; z-index: 0; left: 50%; bottom: 0; transform: translateX(-50%); width: auto; height: 160px; aspect-ratio: 200 / 220; pointer-events: none; }
+.cp-club { position: relative; z-index: 1; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cp-club img { width: 48px; height: 48px; box-sizing: border-box; aspect-ratio: 1 / 1; flex: 0 0 auto; image-rendering: pixelated; border: 1px solid rgba(244, 239, 230, 0.28); border-radius: 10px; background: rgba(11, 27, 43, 0.55); padding: 3px; }
+.cp-club figcaption { font-size: 10px; letter-spacing: 1px; color: rgba(244, 239, 230, 0.68); }
+.cp-hero { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cp-sprite { width: 64px; height: 64px; box-sizing: border-box; aspect-ratio: 1 / 1; flex: 0 0 auto; image-rendering: pixelated; border: 2px solid #E8C37A; border-radius: 10px; background: rgba(11, 27, 43, 0.55); padding: 4px; box-shadow: 0 0 24px rgba(232, 195, 122, 0.45); }
+.cp-char-name { font-size: 13px; font-weight: 700; color: #E8C37A; }
+.cp-title { font-size: 38px; line-height: 1.15; color: #F4EFE6; }
+.cp-sub { font-size: 11px; letter-spacing: 2px; color: rgba(244, 239, 230, 0.68); }
+.cp-info { max-width: 358px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; background: rgba(244, 239, 230, 0.06); border: 1px solid rgba(244, 239, 230, 0.18); border-radius: 12px; }
+.cp-fav { display: flex; gap: 10px; align-items: baseline; justify-content: center; }
+.cp-fav-label { font-size: 12px; letter-spacing: 2px; color: rgba(244, 239, 230, 0.68); }
+.cp-fav-name { font-size: 17px; font-weight: 700; color: #F4EFE6; }
+.cp-row { display: flex; gap: 12px; justify-content: center; font-size: 14px; }
+.cp-row-label { color: rgba(244, 239, 230, 0.68); }
+.cp-row-val { color: #F4EFE6; font-weight: 600; }
+.cp-micro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; color: #F4EFE6; }
+.cp-micro.cp-muted { color: rgba(244, 239, 230, 0.68); }
+.cp-sep { opacity: 0.5; }
+.cp-wish { margin-top: 6px; max-width: 358px; padding: 10px 16px; border: 1px solid rgba(232, 195, 122, 0.45); border-radius: 12px; background: rgba(244, 239, 230, 0.08); }
+.cp-wish-tag { display: block; font-size: 11px; letter-spacing: 2px; color: #E8C37A; font-weight: 700; margin-bottom: 4px; }
+.cp-wish-text { margin: 0; font-size: 15px; line-height: 1.5; word-break: keep-all; color: #F4EFE6; }
+.cp-gift { display: flex; gap: 10px; align-items: baseline; justify-content: center; max-width: 358px; padding: 10px 16px; border: 1px solid rgba(200, 69, 60, 0.55); border-radius: 12px; background: rgba(244, 239, 230, 0.08); font-size: 14px; }
+.cp-gift-tag { font-size: 11px; letter-spacing: 2px; color: #E8C37A; font-weight: 700; }
+.cp-gift-val { font-weight: 700; color: #F4EFE6; }
+.cp-footer { margin-top: 10px; font-size: 10px; letter-spacing: 1px; color: rgba(244, 239, 230, 0.68); }
+.cp-footer span { white-space: nowrap; }

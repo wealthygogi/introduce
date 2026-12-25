@@ -4,6 +4,7 @@ import { useLang } from '../contexts/LangContext';
 import ThemeSwitcher from './ThemeSwitcher';
 import LangSwitcher from './LangSwitcher';
 import Footer from './Footer';
+import Snowfall from './Snowfall';
 
 const copy = {
   ko: {
@@ -48,6 +49,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const linkClass = (state?: string) => `btn ghost${state ? ' active' : ''}`;
   return (
     <div className="shell">
+      <Snowfall />
       <header className="top-nav">
         <Link to="/" className="brand" aria-label={t.brand}>
           <span className="brand-mark">東</span>

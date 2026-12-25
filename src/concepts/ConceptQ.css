@@ -1,264 +1,97 @@
-/* Concept Q — 하쿠레이 오후다: 주홍 띠 + 세로로 긴 부적 종이, 가운데 정렬 세로 리듬 */
-.pc-q {
-  --pc-bg: #f6efe1;
-  --pc-fg: #231f20;
-  --pc-accent: #c8322b;
-  --pc-muted: #8a7f72;
-  --cq-gap: 8px;
-  padding: 0;
-  grid-template-columns: 44px minmax(0, 1fr);
-  background:
-    linear-gradient(90deg, rgba(140, 105, 60, 0.07), transparent 18%, transparent 82%, rgba(140, 105, 60, 0.06)),
-    radial-gradient(ellipse 80% 60% at 55% 38%, #fbf6eb 0%, #f6efe1 55%, #ede2cc 100%);
+/* ──────────────── Concept Q: First Sunrise / 初日の出 ────────────────
+   A single-light dawn gradient: deep indigo night at top giving way
+   through rose to warm gold at the horizon, heroed by a large sun
+   disc half-risen over layered ridgelines. Night half (kicker,
+   greeting, first dream) over the sunrise, dawn half (nickname,
+   shrine row, columns, New Year vow). Hardcoded local palette —
+   no washi, no vermilion, no torii, no fortune/rank/lot/advice.
+   Static CSS/SVG only — no canvas, no rAF — so foreignObject capture
+   is safe. */
+.card-frame.cq-frame {
+  background: linear-gradient(180deg, #0E1430 0%, #2A2760 26%, #6E4A78 42%, #C96A7A 52%, #FFB38A 62%, #F7D9C2 78%, #F7D9C2 100%);
+  border: 1px solid #3B3560;
+  box-shadow: 0 0 0 4px rgba(247, 217, 194, 0.9), 0 0 0 5px #3B3560;
+  overflow: hidden;
+}
+.cq-card {
+  position: relative;
+  padding: 26px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
   font-family: 'Noto Serif KR', 'Noto Serif JP', serif;
+  overflow: hidden;
 }
-.pc-frame[data-lang='ja'].pc-q {
-  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
+.cq-stars { position: absolute; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 640 / 64; pointer-events: none; }
+.cq-plum { position: absolute; top: 6px; right: 8px; width: 110px; height: auto; aspect-ratio: 120 / 80; pointer-events: none; }
+.cq-night {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 4px;
+  color: #F3EDE4;
 }
-
-/* 왼쪽 주홍 띠(고정 문자열 세로쓰기) */
-.cq-band {
+.cq-kicker { font-size: 12px; letter-spacing: 3px; color: #FFB38A; font-weight: 700; }
+.cq-greeting {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: 900;
+  text-align: center;
+  color: #F3EDE4;
+  word-break: keep-all;
+}
+.cq-letter-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  color: rgba(243, 237, 228, 0.82);
+  word-break: keep-all;
+}
+.cq-dream {
+  max-width: 354px;
+  margin-top: 4px;
+  padding: 12px 16px;
+  background: rgba(27, 20, 48, 0.55);
+  border: 1px solid rgba(255, 179, 138, 0.45);
+  border-radius: 10px;
+  text-align: center;
+}
+.cq-dream-tag { display: block; font-size: 11px; letter-spacing: 2px; color: #FFB38A; font-weight: 700; margin-bottom: 4px; }
+.cq-dream-text { margin: 0; font-size: 15px; line-height: 1.5; word-break: keep-all; }
+.cq-sunrise { display: block; width: 354px; max-width: 100%; height: auto; aspect-ratio: 640 / 320; margin: 2px 0 0; pointer-events: none; }
+.cq-dawn {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 22px 0;
-  background: linear-gradient(90deg, #b42a24, var(--pc-accent) 40%, #b82c26);
-  box-shadow: inset -1px 0 0 rgba(35, 31, 32, 0.25);
-  color: var(--pc-bg);
+  padding: 14px 8px 4px;
+  color: #2B2138;
 }
-.cq-band-text {
-  writing-mode: vertical-rl;
-  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 8px;
-  line-height: 1;
-}
-.cq-band-rule {
-  flex: 1;
-  width: 1px;
-  background: repeating-linear-gradient(180deg, rgba(246, 239, 225, 0.55) 0 3px, transparent 3px 7px);
-}
-
-/* 종이 */
-.cq-paper {
+.cq-name { font-size: 30px; font-weight: 900; color: #2B2138; }
+.cq-shrine { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(43, 33, 56, 0.82); }
+.cq-shrine-icon { width: 48px; height: 48px; box-sizing: border-box; aspect-ratio: 1 / 1; flex: 0 0 auto; image-rendering: pixelated; }
+.cq-sep { opacity: 0.5; }
+.cq-columns { display: flex; flex-direction: column; gap: 6px; max-width: 354px; }
+.cq-col { display: flex; gap: 10px; font-size: 14px; }
+.cq-col-label { color: rgba(43, 33, 56, 0.68); min-width: 110px; }
+.cq-col-value { font-weight: 600; color: #2B2138; word-break: keep-all; }
+.cq-note { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; color: rgba(43, 33, 56, 0.72); }
+.cq-vow {
   display: flex;
-  flex-direction: column;
-  padding: 18px 20px 14px;
+  gap: 10px;
+  align-items: baseline;
+  max-width: 354px;
+  padding: 10px 14px;
+  background: rgba(255, 179, 138, 0.18);
+  border: 1px solid #E86A7A;
+  border-radius: 10px;
+  font-size: 14px;
 }
-.cq-paper::before {
-  content: '';
-  position: absolute;
-  inset: 9px 9px 9px 8px;
-  border: 1px solid color-mix(in srgb, var(--pc-accent) 55%, transparent);
-  pointer-events: none;
-}
-.cq-body {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: safe center;
-  gap: var(--cq-gap);
-  text-align: center;
-}
-.cq-body > * {
-  width: 100%;
-  flex-shrink: 0;
-}
-
-.cq-incant {
-  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
-  font-size: 10px;
-  line-height: 12px;
-  letter-spacing: 6px;
-  padding-left: 6px;
-  color: var(--pc-accent);
-}
-
-.cq-avatar.pc-avatar {
-  width: 94px;
-  height: 94px;
-  padding: 3px;
-  border: 2px solid var(--pc-accent);
-  background: color-mix(in srgb, var(--pc-accent) 10%, var(--pc-bg));
-  background-clip: content-box;
-  box-shadow: 0 0 0 3px var(--pc-bg), 0 0 0 4px color-mix(in srgb, var(--pc-accent) 45%, transparent);
-}
-.cq-avatar.sprite img {
-  width: 64px;
-  height: 64px;
-}
-
-.cq-names {
-  display: grid;
-  gap: 2px;
-}
-.cq-nick {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: 0.02em;
-  color: var(--pc-fg);
-}
-.cq-char {
-  font-size: 11.5px;
-  line-height: 16px;
-  letter-spacing: 1px;
-  color: var(--pc-muted);
-}
-
-/* 붉은 점 구분 */
-.cq-body > .cq-dot {
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--pc-accent);
-  box-shadow: -14px 0 0 -1px color-mix(in srgb, var(--pc-accent) 55%, transparent),
-    14px 0 0 -1px color-mix(in srgb, var(--pc-accent) 55%, transparent);
-}
-
-/* FUB · 이별 · 타장르: 세 칸 가운데 정렬 */
-.cq-meta,
-.cq-notes {
-  margin: 0;
-  display: flex;
-  justify-content: center;
-}
-.cq-meta dt,
-.cq-meta dd,
-.cq-notes dt,
-.cq-notes dd {
-  margin: 0;
-}
-.cq-meta-item {
-  flex: 1 1 0;
-  display: grid;
-  gap: 1px;
-  align-content: start;
-}
-.cq-meta-item + .cq-meta-item {
-  border-left: 1px solid color-mix(in srgb, var(--pc-accent) 30%, transparent);
-}
-.cq-meta dt,
-.cq-notes dt {
-  font-size: 9.5px;
-  line-height: 13px;
-  letter-spacing: 1px;
-  color: var(--pc-accent);
-}
-.cq-meta dd {
-  font-size: 11.5px;
-  line-height: 15px;
-  padding: 0 2px;
-}
-
-/* 칩: 시리즈는 붉은 점 붙은 먹글씨, 계정은 작은 주홍 패 */
-.cq-tags {
-  display: grid;
-  gap: 6px;
-}
-.cq-tags .pc-chips {
-  justify-content: center;
-  gap: 4px 10px;
-}
-.cq-tags .pc-series {
-  height: auto;
-  max-height: 36px;
-}
-.cq-tags .pc-acct {
-  height: 17px;
-  gap: 4px;
-}
-.cq-tags .pc-series .pc-chip:not(.more) {
-  background: transparent;
-  color: var(--pc-fg);
-  padding: 0;
-  border-radius: 0;
-}
-.cq-tags .pc-series .pc-chip:not(.more)::before {
-  content: '';
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  margin: 0 4px 2px 0;
-  border-radius: 50%;
-  background: var(--pc-accent);
-  vertical-align: middle;
-}
-.cq-tags .pc-acct .pc-chip:not(.more) {
-  background: var(--pc-accent);
-  color: var(--pc-bg);
-  border-radius: 2px;
-  padding: 0 6px;
-  line-height: 17px;
-}
-.cq-tags .pc-chip.more {
-  border: 1px solid var(--pc-muted);
-  color: var(--pc-muted);
-  background: transparent;
-  border-radius: 2px;
-  padding: 0 5px;
-}
-
-/* 불호 · 커플링 */
-.cq-note {
-  flex: 1 1 0;
-  display: grid;
-  gap: 1px;
-  align-content: start;
-  padding: 0 6px;
-}
-.cq-note + .cq-note {
-  border-left: 1px solid color-mix(in srgb, var(--pc-accent) 30%, transparent);
-}
-.cq-notes dd {
-  font-size: 11.5px;
-  line-height: 15px;
-}
-
-.cq-free {
-  margin: 0;
-  font-size: 12px;
-  line-height: 18px;
-  white-space: pre-line;
-  /* 가운데 정렬 + 한글 글자 단위 줄바꿈이면 Linux Chromium 에서 줄이 폭을 4px 넘는다 → 어절 단위로 끊는다 */
-  word-break: keep-all;
-  color: var(--pc-fg);
-}
-
-.cq-foot {
-  flex-shrink: 0;
-  margin-top: 6px;
-  text-align: center;
-  font-size: 10px;
-  line-height: 14px;
-  letter-spacing: 4px;
-  padding-left: 4px;
-  color: var(--pc-accent);
-  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
-}
-
-/* 封 도장 */
-.cq-seal {
-  position: absolute;
-  right: 6px;
-  bottom: 4px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--pc-accent);
-  box-shadow: inset 0 0 0 2px var(--pc-accent), inset 0 0 0 3px rgba(246, 239, 225, 0.7);
-  color: var(--pc-bg);
-  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-  opacity: 0.85;
-  transform: rotate(-12deg);
-}
+.cq-vow-tag { color: #E86A7A; font-weight: 700; min-width: 110px; }
+.cq-vow-val { font-weight: 600; word-break: keep-all; }
+.cq-footer { font-size: 11px; color: rgba(43, 33, 56, 0.62); margin-top: 4px; }
+.cq-footer span { white-space: nowrap; }

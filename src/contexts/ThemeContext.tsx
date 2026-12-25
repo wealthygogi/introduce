@@ -1,6 +1,15 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
-export type Theme = 'light' | 'dark' | 'spring' | 'summer' | 'autumn' | 'winter';
+export type Theme = 'light' | 'dark' | 'spring' | 'summer' | 'autumn' | 'winter' | 'christmas' | 'newyear';
+
+/** Seasonal default for first-time visitors (no stored theme). Local time only. */
+function seasonalDefault(now: Date): Theme | null {
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  if (month === 12 && day >= 25) return 'christmas';
+  if (month === 1 && day <= 15) return 'newyear';
+  return null;
+}
 
 const STORAGE_KEY = 'introduce:theme';
 const DEFAULT_THEME: Theme = 'light';
@@ -20,8 +29,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (typeof window === 'undefined') return DEFAULT_THEME;
     const stored = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
     if (stored) return stored;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return prefersDark ? 'dark' : DEFAULT_THEME;
+    return seasonalDefault(new Date()) ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : DEFAULT_THEME);
   });
 
   useEffect(() => {

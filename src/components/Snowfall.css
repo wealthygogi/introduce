@@ -1,0 +1,9 @@
+/* Site-level snowfall only — mounted in Layout, never inside #preview-card,
+   so it can never leak into a downloaded PNG. Above page background,
+   below the sticky header (z-index 50). */
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}

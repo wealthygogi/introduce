@@ -142,14 +142,29 @@ export default function FormPanel() {
                 <label className="form-hint" htmlFor={`inp-custom-${f.key}`}>
                   {f.label[lang]}
                 </label>
-                <input
-                  id={`inp-custom-${f.key}`}
-                  className="form-input"
-                  value={state.custom[f.key] ?? ''}
-                  maxLength={f.maxLength}
-                  onChange={(e) => setCustom(f.key, e.target.value)}
-                  placeholder={f.placeholder}
-                />
+                {f.type === 'select' && f.options ? (
+                  <select
+                    id={`inp-custom-${f.key}`}
+                    className="form-input"
+                    value={state.custom[f.key] ?? f.options[0].value}
+                    onChange={(e) => setCustom(f.key, e.target.value)}
+                  >
+                    {f.options.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label[lang]}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id={`inp-custom-${f.key}`}
+                    className="form-input"
+                    value={state.custom[f.key] ?? ''}
+                    maxLength={f.maxLength}
+                    onChange={(e) => setCustom(f.key, e.target.value)}
+                    placeholder={f.placeholder}
+                  />
+                )}
               </div>
             ))}
           </div>

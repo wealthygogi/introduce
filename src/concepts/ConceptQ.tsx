@@ -15,7 +15,16 @@ const LETTER_BODY = {
 };
 const VOW_TITLE = { ko: '새해의 다짐', ja: '新年の誓い', en: "NEW YEAR'S VOW" };
 const DREAM_TITLE = { ko: '첫 꿈', ja: 'はつゆめ', en: 'FIRST DREAM' };
-const SHRINE_LABEL = { ko: '하쿠레이 신사', ja: '博麗神社', en: 'Hakurei Shrine' };
+const SHRINES = {
+  hakurei: {
+    label: { ko: '하쿠레이 신사', ja: '博麗神社', en: 'Hakurei Shrine' },
+    icon: '4. Other/[1] Main Characters/Reimu Hakurei.png',
+  },
+  moriya: {
+    label: { ko: '모리야 신사', ja: '守矢神社', en: 'Moriya Shrine' },
+    icon: '1. Mainline Games/[10] Fuujinroku ~ Mountain of faith/Suwako Moriya.png',
+  },
+} as const;
 
 const STARS = [
   { cx: 48, cy: 22, r: 2 },
@@ -30,6 +39,8 @@ export default function ConceptQ() {
   const d = useDerived();
   const resolution = d.getCustom('resolution', d.freeText);
   const firstDream = d.getCustom('firstDream', '');
+  const shrine = d.getCustom('shrine', 'hakurei');
+  const shrineInfo = shrine === 'moriya' ? SHRINES.moriya : SHRINES.hakurei;
 
   return (
     <div id="preview-card" className="card-frame cq-frame">
@@ -115,11 +126,15 @@ export default function ConceptQ() {
 
         <div className="cq-dawn">
           <div className="cq-name">{d.nickname}</div>
-          <div className="cq-shrine">
-            <img className="px cq-shrine-icon" src={spriteUrl('4. Other/[1] Main Characters/Reimu Hakurei.png')} alt="" width={48} height={48} />
-            <span>{SHRINE_LABEL[d.lang]}</span>
-            <span className="cq-sep">·</span>
-            <span>{d.charName}</span>
+          <div className="cq-identity">
+            <div className="cq-shrine">
+              <img className="px cq-shrine-icon" src={spriteUrl(shrineInfo.icon)} alt="" width={48} height={48} />
+              <span>{shrineInfo.label[d.lang]}</span>
+            </div>
+            <div className="cq-char">
+              <img className="px cq-char-icon" src={d.charSrc} alt={d.charName} width={48} height={48} />
+              <span>{d.charName}</span>
+            </div>
           </div>
 
           <div className="cq-columns">

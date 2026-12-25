@@ -9,8 +9,10 @@ import type { Messages, Lang } from '../data/i18n';
 export interface CustomFieldDef {
   key: string;
   label: Record<Lang, string>;
-  placeholder: string;
+  placeholder?: string;
   maxLength?: number;
+  type?: 'text' | 'select';
+  options?: { value: string; label: Record<Lang, string> }[];
 }
 
 export interface ConceptDef {
@@ -51,6 +53,15 @@ export const CONCEPTS: ConceptDef[] = [
     sprite: '4. Other/[1] Main Characters/Reimu Hakurei.png',
     tag: 'FIRST SUNRISE',
     customFields: [
+      {
+        key: 'shrine',
+        type: 'select',
+        label: { ko: '신사', ja: '神社', en: 'Shrine' },
+        options: [
+          { value: 'hakurei', label: { ko: '하쿠레이 신사', ja: '博麗神社', en: 'Hakurei Shrine' } },
+          { value: 'moriya', label: { ko: '모리야 신사', ja: '守矢神社', en: 'Moriya Shrine' } },
+        ],
+      },
       { key: 'resolution', label: { ko: '올해의 목표', ja: '今年の目標', en: "This year's goal" }, placeholder: '매일 한 장씩', maxLength: 60 },
       { key: 'firstDream', label: { ko: '첫 꿈', ja: 'はつゆめ', en: 'First dream' }, placeholder: '눈 내리는 겐소쿄', maxLength: 40 },
     ],

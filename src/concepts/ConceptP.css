@@ -40,10 +40,10 @@
 .cp-fav { display: flex; gap: 10px; align-items: baseline; justify-content: center; }
 .cp-fav-label { font-size: 12px; letter-spacing: 2px; color: rgba(244, 239, 230, 0.68); }
 .cp-fav-name { font-size: 17px; font-weight: 700; color: #F4EFE6; }
-.cp-row { display: flex; gap: 12px; justify-content: center; font-size: 14px; min-width: 0; }
+.cp-row { display: flex; gap: 12px; flex-wrap: nowrap; justify-content: center; font-size: 14px; min-width: 0; }
 .cp-row-label { color: rgba(244, 239, 230, 0.68); min-width: 0; }
 .cp-row-val { color: #F4EFE6; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.cp-micro { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; font-size: 13px; color: #F4EFE6; min-width: 0; }
+.cp-micro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; color: #F4EFE6; }
 .cp-micro.cp-muted { color: rgba(244, 239, 230, 0.68); }
 .cp-sep { opacity: 0.5; }
 .cp-wish { margin-top: 6px; max-width: 358px; padding: 10px 16px; border: 1px solid rgba(232, 195, 122, 0.45); border-radius: 12px; background: rgba(244, 239, 230, 0.08); }

@@ -79,9 +79,9 @@
 .cq-char-icon { width: 48px; height: 48px; box-sizing: border-box; aspect-ratio: 1 / 1; flex: 0 0 auto; image-rendering: pixelated; }
 .cq-sep { opacity: 0.5; }
 .cq-columns { display: flex; flex-direction: column; gap: 6px; max-width: 354px; }
-.cq-col { display: flex; gap: 10px; flex-wrap: nowrap; font-size: 14px; min-width: 0; }
-.cq-col-label { color: rgba(43, 33, 56, 0.68); min-width: 110px; }
-.cq-col-value { font-weight: 600; color: #2B2138; word-break: keep-all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 180px; }
+.cq-col { display: flex; gap: 10px; font-size: 14px; min-width: 0; }
+.cq-col-label { color: rgba(43, 33, 56, 0.68); min-width: 110px; white-space: nowrap; flex-shrink: 0; }
+.cq-col-value { font-weight: 600; color: #2B2138; word-break: keep-all; min-width: 0; }
 .cq-note { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; color: rgba(43, 33, 56, 0.72); }
 .cq-vow {
   display: flex;

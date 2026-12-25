@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useLang } from '../../../contexts/LangContext';
 import { PROFILE_CHARACTER_BY_ID, type ProfileCharacter } from '../data';
 import CharacterAvatar from '../components/CharacterAvatar';
@@ -36,6 +37,10 @@ export default function PairsEditor() {
   const { lang } = useLang();
   const t = { ...copy[lang], ...strings[lang], ...collectionWords[lang] };
   const { draft, setDraft, resetDraft, hasDraft, saveStatus, warning } = useCouplingDraft('pairs');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const prefillHandled = useRef(false);
+  const prefillA = searchParams.get('a');
+  const prefillB = searchParams.get('b');
   const rootRef = useRef<HTMLElement>(null);
   const pickerDialogRef = useRef<HTMLDialogElement>(null);
   const pickerOpenerRef = useRef<HTMLElement | null>(null);
@@ -57,6 +62,21 @@ export default function PairsEditor() {
     } else if (!pickerOpen && dialog.open) dialog.close();
   }, [pickerOpen]);
   const pairIndex = useMemo(() => new Map(PROFILE_CHARACTER_BY_ID), []);
+  useEffect(() => {
+    if (prefillHandled.current || (prefillA === null && prefillB === null)) return;
+    prefillHandled.current = true;
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('a');
+    nextParams.delete('b');
+    setSearchParams(nextParams, { replace: true });
+
+    if (prefillA === null || prefillB === null || !PROFILE_CHARACTER_BY_ID.has(prefillA) || !PROFILE_CHARACTER_BY_ID.has(prefillB) || prefillA === prefillB) return;
+    setDraft(current => ({
+      ...current,
+      draft: { ...current.draft, a: prefillA, b: prefillB },
+      activeSlot: 'b',
+    }));
+  }, [prefillA, prefillB, searchParams, setDraft, setSearchParams]);
   const text = (id: string | null) => id ? pairIndex.get(id)?.[lang] ?? id : '';
   const character = (id: string | null): ProfileCharacter | undefined => id ? pairIndex.get(id) : undefined;
   const announce = (message: string, isError = false) => { setFeedback(message); setError(isError); };

@@ -50,10 +50,10 @@
 .cr-fav { display: flex; gap: 10px; align-items: baseline; margin-top: 4px; }
 .cr-fav-label { font-size: 12px; letter-spacing: 2px; color: #6B6790; }
 .cr-fav-name { font-size: 17px; font-weight: 700; color: #262244; }
-.cr-row { display: flex; gap: 12px; font-size: 14px; }
-.cr-row-label { color: #6B6790; }
-.cr-row-val { color: #262244; font-weight: 600; }
-.cr-micro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 13px; color: #262244; }
+.cr-row { display: flex; gap: 12px; font-size: 14px; min-width: 0; }
+.cr-row-label { color: #6B6790; min-width: 0; }
+.cr-row-val { color: #262244; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cr-micro { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; font-size: 13px; color: #262244; min-width: 0; }
 .cr-micro.cr-muted { color: #6B6790; }
 .cr-sep { opacity: 0.5; }
 .cr-wish { margin-top: 6px; max-width: 520px; padding: 10px 16px; border: 1px dashed #6D5BD0; border-radius: 10px; background: #F6F7FC; }
